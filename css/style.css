@@ -1,0 +1,164 @@
+/* ==========================================================================
+   KNOWLEDGE GALAXY - GLOBAL DESIGN SYSTEM & CYBERPUNK THEME
+   Developer: Kishlay Singh
+   Theme: Deep Space / Cyberpunk / Vision Pro Glassmorphism / Sci-Fi HUD
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@400;500;600;700&family=Fira+Code:wght@400;600&display=swap');
+
+:root {
+  /* Color Palette - Space & Neon Cyberpunk */
+  --bg-deep-space: #03050d;
+  --bg-space-gradient: radial-gradient(circle at center, #0b1026 0%, #04060f 60%, #010206 100%);
+  
+  --cyan-glow: #00f3ff;
+  --cyan-dim: rgba(0, 243, 255, 0.2);
+  --purple-glow: #b026ff;
+  --purple-dim: rgba(176, 38, 255, 0.2);
+  --blue-nebula: #1868ff;
+  --gold-sun: #ffaa00;
+  --gold-glow: #ffdd44;
+  --lava-orange: #ff5500;
+  --matrix-green: #00ff66;
+  --alert-red: #ff0055;
+  
+  /* Text Colors */
+  --text-main: #f0f6ff;
+  --text-muted: #8a99ad;
+  --text-highlight: #00f3ff;
+  --text-gold: #ffd700;
+
+  /* Glassmorphism & UI Layers */
+  --glass-bg: rgba(8, 14, 30, 0.75);
+  --glass-bg-hover: rgba(16, 26, 52, 0.85);
+  --glass-border: rgba(0, 243, 255, 0.25);
+  --glass-border-gold: rgba(255, 170, 0, 0.35);
+  --glass-shadow: 0 15px 35px rgba(0, 0, 0, 0.7), 0 0 20px rgba(0, 243, 255, 0.15);
+  --glass-blur: blur(16px);
+  
+  /* Fonts */
+  --font-title: 'Orbitron', -apple-system, sans-serif;
+  --font-hud: 'Rajdhani', sans-serif;
+  --font-code: 'Fira Code', monospace;
+  
+  /* Speeds & Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Contrast Mode Overrides */
+body.high-contrast {
+  --bg-deep-space: #000000;
+  --text-main: #ffffff;
+  --text-muted: #cccccc;
+  --glass-bg: rgba(0, 0, 0, 0.95);
+  --glass-border: #00f3ff;
+  --glass-shadow: 0 0 20px #00f3ff;
+}
+
+/* Reset & Box Sizing */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-deep-space);
+  background: var(--bg-space-gradient);
+  color: var(--text-main);
+  font-family: var(--font-hud);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Selection */
+::selection {
+  background: var(--cyan-glow);
+  color: #000000;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(4, 8, 20, 0.8);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--cyan-glow), var(--purple-glow));
+  border-radius: 4px;
+  box-shadow: 0 0 10px var(--cyan-glow);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--cyan-glow);
+}
+
+/* Utility Layout Classes */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.hidden {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Cyber Terminal / HUD Typography */
+h1, h2, h3, h4, .cyber-font {
+  font-family: var(--font-title);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+h1 {
+  font-size: 2.2rem;
+  color: #fff;
+  text-shadow: 0 0 12px var(--cyan-glow);
+}
+
+h2 {
+  font-size: 1.6rem;
+  color: var(--cyan-glow);
+  text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+  margin-bottom: 0.75rem;
+}
+
+h3 {
+  font-size: 1.25rem;
+  color: var(--text-gold);
+  margin-bottom: 0.5rem;
+}
+
+p {
+  color: var(--text-main);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+code, pre {
+  font-family: var(--font-code);
+}

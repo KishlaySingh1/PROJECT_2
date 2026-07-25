@@ -1,0 +1,215 @@
+/* ==========================================================================
+   GALAXY CANVAS & SPATIAL HUD OVERLAYS
+   ========================================================================== */
+
+#galaxy-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  overflow: hidden;
+  cursor: grab;
+}
+
+#galaxy-container:active {
+  cursor: grabbing;
+}
+
+#galaxy-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Background Cosmic Nebula Layer */
+.space-nebula-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: 
+    radial-gradient(ellipse at 20% 20%, rgba(24, 104, 255, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(176, 38, 255, 0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(0, 243, 255, 0.05) 0%, transparent 70%);
+  z-index: 0;
+  animation: nebulaPulse 12s ease-in-out infinite alternate;
+}
+
+/* Planet HUD Floating Label Container */
+#planet-labels-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.planet-hud-tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+  cursor: pointer;
+  will-change: left, top;
+}
+
+.planet-tag-pill {
+  background: rgba(6, 12, 28, 0.85);
+  border: 1px solid var(--cyan-glow);
+  padding: 4px 12px;
+  border-radius: 20px;
+  color: var(--cyan-glow);
+  font-family: var(--font-title);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  box-shadow: 0 0 12px var(--cyan-dim);
+  backdrop-filter: var(--glass-blur);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.planet-hud-tag:hover .planet-tag-pill {
+  background: var(--cyan-glow);
+  color: #000;
+  box-shadow: 0 0 20px var(--cyan-glow), 0 0 35px var(--cyan-glow);
+  transform: scale(1.15) translateY(-4px);
+}
+
+.planet-hud-tag .tag-indicator {
+  width: 2px;
+  height: 16px;
+  background: linear-gradient(to bottom, var(--cyan-glow), transparent);
+}
+
+/* Mini Galaxy Map */
+#mini-map-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 180px;
+  height: 180px;
+  background: rgba(4, 10, 24, 0.85);
+  border: 1px solid var(--glass-border);
+  border-radius: 50%;
+  z-index: 10;
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 0 20px rgba(0, 243, 255, 0.2), inset 0 0 15px rgba(0, 243, 255, 0.1);
+  overflow: hidden;
+}
+
+#mini-map-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.mini-map-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: 
+    radial-gradient(circle at center, transparent 30%, rgba(0, 243, 255, 0.15) 31%, transparent 32%),
+    radial-gradient(circle at center, transparent 60%, rgba(0, 243, 255, 0.15) 61%, transparent 62%);
+}
+
+.mini-map-scanner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform-origin: top left;
+  background: conic-gradient(from 0deg, rgba(0, 243, 255, 0.3) 0deg, transparent 60deg);
+  animation: radarSweep 4s linear infinite;
+  pointer-events: none;
+  border-radius: 50%;
+}
+
+/* Planet Radar / HUD Telemetry Display */
+#planet-radar-info {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  padding: 12px 18px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-left: 4px solid var(--cyan-glow);
+  border-radius: 8px;
+  backdrop-filter: var(--glass-blur);
+  z-index: 10;
+  font-family: var(--font-title);
+  min-width: 240px;
+  box-shadow: var(--glass-shadow);
+}
+
+.radar-title {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+
+.radar-target {
+  font-size: 1.1rem;
+  color: var(--cyan-glow);
+  font-weight: 700;
+  margin: 2px 0 6px 0;
+}
+
+.radar-stats {
+  display: flex;
+  gap: 16px;
+  font-size: 0.75rem;
+  color: var(--text-main);
+  font-family: var(--font-code);
+}
+
+.radar-stat-item span {
+  color: var(--purple-glow);
+}
+
+/* Sci-Fi Compass HUD */
+#hud-compass {
+  position: fixed;
+  top: 24px;
+  left: 24px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--glass-bg);
+  padding: 8px 16px;
+  border-radius: 30px;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.15);
+}
+
+.compass-ring {
+  width: 24px;
+  height: 24px;
+  border: 2px dashed var(--cyan-glow);
+  border-radius: 50%;
+  animation: rotateClockwise 15s linear infinite;
+}
+
+.compass-text {
+  font-family: var(--font-title);
+  font-size: 0.8rem;
+  color: var(--cyan-glow);
+  letter-spacing: 1px;
+}

@@ -1,0 +1,97 @@
+/* ==========================================================================
+   FUTURISTIC KEYFRAME ANIMATIONS & GLOW EFFECTS
+   ========================================================================== */
+
+/* Nebula Space Background Pulse */
+@keyframes nebulaPulse {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+}
+
+/* Radar Sweep Rotation */
+@keyframes radarSweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Clockwise Slow Rotation */
+@keyframes rotateClockwise {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Counter-clockwise Rotation */
+@keyframes rotateCounter {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+
+/* Terminal Line Fade In */
+@keyframes lineFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Terminal Cursor Blink */
+@keyframes cursorBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Search Dropdown Animation */
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Neon Glow Pulse */
+.glow-pulse {
+  animation: neonPulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes neonPulse {
+  0% {
+    box-shadow: 0 0 10px var(--cyan-dim), inset 0 0 5px var(--cyan-dim);
+  }
+  100% {
+    box-shadow: 0 0 25px var(--cyan-glow), inset 0 0 15px var(--cyan-glow);
+  }
+}
+
+/* Floating Animation for HUD Elements */
+.floating-element {
+  animation: floatingBounce 4s ease-in-out infinite;
+}
+
+@keyframes floatingBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Warp Speed Hyperdrive Zoom Blur */
+.hyperdrive-active #galaxy-canvas {
+  filter: blur(2px) contrast(1.5);
+  transition: filter 0.5s ease;
+}

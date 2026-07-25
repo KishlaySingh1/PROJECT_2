@@ -1,0 +1,67 @@
+/* ------------------------------------------------------------------------------------------------
+   Welcome Banner Animation & Profile Links Styling
+   ------------------------------------------------------------------------------------------------ */
+
+/* Container styling */
+#welcome-banner {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-title);
+  font-size: 2.4rem;
+  color: var(--gold-sun);
+  text-shadow: 0 0 12px var(--gold-sun), 0 0 24px var(--gold-glow);
+  opacity: 0;
+  animation: welcomeFadeIn 2.5s forwards ease-out;
+}
+
+@keyframes welcomeFadeIn {
+  0% { opacity: 0; transform: translate(-50%, -20px); }
+  100% { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Optional subtle pulsing after appear */
+#welcome-banner {
+  animation: welcomeFadeIn 3s forwards ease-out, welcomeFadeOut 0.5s forwards ease-out 3s;
+}
+
+@keyframes welcomePulse {
+  from { text-shadow: 0 0 12px var(--gold-sun), 0 0 24px var(--gold-glow); }
+  to   { text-shadow: 0 0 20px var(--gold-sun), 0 0 30px var(--gold-glow); }
+}
+
+/* Profile links container */
+.profile-links {
+  position: absolute;
+  top: calc(20% + 60px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-hud);
+  font-size: 0.95rem;
+  color: var(--text-main);
+  opacity: 0;
+  animation: linksFadeIn 2.5s forwards ease-out 0.5s;
+}
+
+@keyframes linksFadeIn {
+  0% { opacity: 0; transform: translate(-50%, -10px); }
+  100% { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.profile-links a {
+  color: var(--cyan-glow);
+  text-decoration: none;
+  margin: 0 0.4rem;
+  transition: var(--transition-fast);
+}
+
+.profile-links a:hover {
+  color: var(--gold-sun);
+  text-shadow: 0 0 8px var(--gold-sun);
+}
+
+/* Hide on small screens */
+@media (max-width: 600px) {
+  .profile-links { display: none; }
+}

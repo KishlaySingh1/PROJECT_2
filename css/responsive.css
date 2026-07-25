@@ -1,0 +1,116 @@
+/* ==========================================================================
+   RESPONSIVE DESIGN BREAKPOINTS FOR ALL DEVICES
+   ========================================================================== */
+
+/* Ultra-Wide Displays (1600px+) */
+@media (min-width: 1600px) {
+  #top-hud-bar {
+    max-width: 1100px;
+  }
+  .modal-window {
+    max-width: 1300px;
+  }
+}
+
+/* Laptops & Tablets (Max 1024px) */
+@media (max-width: 1024px) {
+  #mini-map-container {
+    width: 140px;
+    height: 140px;
+    bottom: 16px;
+    right: 16px;
+  }
+  
+  #planet-radar-info {
+    bottom: 16px;
+    left: 16px;
+    min-width: 200px;
+    padding: 10px 14px;
+  }
+
+  .modal-window {
+    width: 95%;
+    max-height: 85vh;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+
+/* Mobile Devices (Max 768px) */
+@media (max-width: 768px) {
+  #top-hud-bar {
+    top: 12px;
+    width: 94%;
+    gap: 8px;
+  }
+
+  .search-input-wrapper {
+    padding: 6px 14px;
+  }
+
+  #planet-search-input {
+    font-size: 0.9rem;
+  }
+
+  .hud-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+  }
+
+  #hud-compass {
+    display: none; /* Hide top compass on mobile to save HUD space */
+  }
+
+  #planet-radar-info {
+    font-size: 0.75rem;
+    padding: 8px 12px;
+    min-width: 160px;
+  }
+
+  #mini-map-container {
+    width: 100px;
+    height: 100px;
+  }
+
+  .modal-header {
+    padding: 14px 18px;
+  }
+
+  .modal-planet-name {
+    font-size: 1.3rem;
+  }
+
+  .modal-body {
+    padding: 18px;
+    gap: 20px;
+  }
+
+  .quiz-options {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Small Mobile Phones (Max 480px) */
+@media (max-width: 480px) {
+  .search-icon {
+    font-size: 1rem;
+    margin-right: 6px;
+  }
+
+  .modal-title-box {
+    gap: 10px;
+  }
+
+  .modal-planet-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.1rem;
+  }
+}
